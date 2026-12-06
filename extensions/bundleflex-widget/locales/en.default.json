@@ -1,0 +1,10 @@
+{
+  "bundleflex": {
+    "title": "BundleFlex",
+    "select_quantity": "Select quantity option",
+    "select_variant": "Choose variant",
+    "add_to_cart": "Add to Cart",
+    "buy_now": "Buy Now",
+    "fixed_quantity": "Fixed quantity"
+  }
+}

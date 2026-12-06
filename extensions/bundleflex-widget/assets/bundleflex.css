@@ -1,0 +1,47 @@
+/* BundleFlex storefront only; native theme controls remain scoped. */
+.tqb-widget{display:block;margin:18px 0;--bf-accent:#e8003d;--bf-border:rgba(127,127,127,.32);--bf-muted:rgba(127,127,127,.07);box-sizing:border-box}
+.tqb-widget *, .tqb-widget *::before,.tqb-widget *::after{box-sizing:border-box}
+.tqb-widget h3{margin:0 0 12px;font-size:1em;font-weight:700}
+.tqb-widget [data-offers]{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tqb-widget button,.tqb-widget select{font:inherit;border:1px solid var(--bf-border);border-radius:8px;min-height:44px;padding:10px 14px}
+.tqb-widget [data-offers] button{background:var(--bf-muted);color:inherit;cursor:pointer;flex:1 1 auto;transition:background .15s,border-color .15s}
+.tqb-widget [data-offers] button[aria-pressed=true]{background:var(--bf-accent);color:#fff;border-color:var(--bf-accent);font-weight:600}
+.tqb-widget [data-rows]{display:grid;gap:10px}
+.tqb-widget label{display:grid;gap:7px;margin:0;padding:12px;border:1px solid var(--bf-border);border-radius:10px;background:var(--bf-muted);min-width:0}
+.tqb-widget .bf-row-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9em;font-weight:600}
+.tqb-widget [data-row-price]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tqb-widget select{width:100%;min-width:0;max-width:100%;background:transparent;color:inherit;cursor:pointer;padding:10px}
+.tqb-widget select option{background:Canvas;color:CanvasText}
+.tqb-widget [data-total]{font-weight:700;font-size:1.05em;padding:13px 12px;margin:14px 0 12px;border-block:1px solid var(--bf-border);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tqb-widget [data-add],.tqb-widget [data-buy]{width:100%;min-height:48px;cursor:pointer;font-weight:600}
+.tqb-widget [data-add]{background:var(--bf-accent);color:#fff;border-color:var(--bf-accent)}
+.tqb-widget [data-buy]{margin-top:8px;background:#171717;color:#fff;border-color:#171717}
+.tqb-widget button:disabled{opacity:.5;cursor:not-allowed}
+.tqb-widget button:focus-visible,.tqb-widget select:focus-visible{outline:2px solid var(--bf-accent);outline-offset:3px}
+.tqb-widget [data-description],.tqb-widget [data-status]{font-size:.9em;margin:8px 0;overflow-wrap:anywhere}
+.tqb-widget [data-description]:empty,.tqb-widget [data-status]:empty{display:none}
+.bundleflex-native-hidden{display:none!important}
+@media(max-width:480px){.tqb-widget [data-offers]{gap:6px}.tqb-widget [data-offers] button{flex:1 1 calc(50% - 6px);padding:8px}.tqb-widget label{padding:10px}.tqb-widget select{font-size:16px}.tqb-widget [data-total]{padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){.tqb-widget button{transition:none}}
+
+/* Appearance settings and responsive inline purchase actions */
+.tqb-widget [data-offers] button[aria-pressed=true]{color:var(--bf-option-text,#fff)}
+.tqb-widget .bf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.tqb-widget .bf-actions button{width:100%;min-width:0;margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3;padding:12px 8px}
+.tqb-widget [data-add]{background:var(--bf-add-bg,#e8003d);border-color:var(--bf-add-bg,#e8003d);color:var(--bf-add-text,#fff)}
+.tqb-widget [data-buy]{background:var(--bf-buy-bg,#171717);border-color:var(--bf-buy-bg,#171717);color:var(--bf-buy-text,#fff)}
+.tqb-widget [data-status]:not(:empty){padding:10px 12px;border-radius:8px}
+.tqb-widget [data-status][data-kind=success]:not(:empty){background:#eaf5ed;color:#166534}
+.tqb-widget [data-status][data-kind=error]:not(:empty){background:#fff0ef;color:#a32118}
+@media(max-width:320px){.tqb-widget .bf-actions{gap:6px}.tqb-widget .bf-actions button{padding:9px 5px;font-size:.9em}}
+
+/* Do not expose incomplete purchase controls before initialization. */
+.tqb-widget:not([data-bf-ready="true"]){display:none!important}
+
+/* Separate Shopify option fields per bundle item. */
+.tqb-widget .bf-variant-row{display:grid;gap:9px;margin:0;padding:12px;border:1px solid var(--bf-border);border-radius:10px;background:var(--bf-muted);min-width:0}
+.tqb-widget .bf-option-fields{display:grid;grid-template-columns:repeat(var(--bf-field-count,1),minmax(0,1fr));gap:8px;min-width:0}
+.tqb-widget .bf-option-field{display:grid;gap:5px;padding:0;margin:0;border:0;border-radius:0;background:none;min-width:0;font-size:.9em;font-weight:500}
+.tqb-widget .bf-option-field select{font-weight:400;padding:9px;min-width:0}
+.tqb-widget .bf-option-field select:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:480px){.tqb-widget .bf-option-fields{grid-template-columns:1fr}.tqb-widget .bf-variant-row{padding:10px}}

@@ -1,0 +1,18 @@
+{% assign global_qb = shop.metafields.techievolve_qb.global.value %}
+{% assign local_qb = product.metafields.techievolve_qb.rules.value %}
+{% if product %}
+{% if global_qb.enabled == true or global_qb.enabled == 'yes' %}
+{% if local_qb.mode == 'global' or local_qb.mode == 'manual' %}
+  {% assign rules = global_qb.rules %}
+  {% if local_qb.mode == 'manual' %}{% assign rules = local_qb.rules %}{% endif %}
+  {% if rules.size > 0 %}
+    <tqb-widget class="tqb-widget" data-appearance="{{ shop.metafields.techievolve_qb.appearance.value | json | escape }}" data-root="{{ routes.root_url }}" data-currency="{{ cart.currency.iso_code | escape }}" data-default-currency="{{ shop.currency | escape }}" data-rules="{{ rules | json | escape }}" data-option-names="{{ product.options | json | escape }}" data-default-variant="{{ product.has_only_default_variant }}" data-variants="{{ product.variants | json | escape }}">
+      <h3>Select Quantity option:</h3><div data-offers></div><p data-description></p><div data-rows></div><p data-total aria-live="polite"></p><div class="bf-actions"><button type="button" data-add>Add to cart</button><button type="button" data-buy>Buy Now</button></div><p data-status role="status"></p>
+    </tqb-widget>
+  {% endif %}
+{% endif %}
+{% endif %}
+{% endif %}
+{% schema %}
+{"name":"BundleFlex","target":"section","stylesheet":"bundleflex.css","javascript":"bundleflex.js","settings":[]}
+{% endschema %}

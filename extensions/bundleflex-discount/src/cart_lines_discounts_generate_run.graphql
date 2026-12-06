@@ -1,0 +1,5 @@
+query Input {
+ shop { metafield(namespace:"techievolve_qb",key:"global") { jsonValue } }
+ presentmentCurrencyRate
+ cart { lines { id quantity cost { amountPerQuantity { amount } } readableBundle: attribute(key:"_Bundle ID") { value } readableRule: attribute(key:"_Bundle Rule") { value } bundle: attribute(key:"_tqb_bundle") { value } rule: attribute(key:"_tqb_rule") { value } merchandise { ... on ProductVariant { id product { id metafield(namespace:"techievolve_qb",key:"rules") { jsonValue } } } } } }
+}
